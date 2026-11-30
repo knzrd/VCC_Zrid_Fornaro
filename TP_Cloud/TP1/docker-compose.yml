@@ -1,0 +1,13 @@
+services:
+  addition:
+    build: ./add-service
+  subtraction:
+    build: ./sub-service
+  multiplication:
+    build: ./mul-service
+  division:
+    build: ./div-service
+  calculator:
+    build: ./calc-service
+    ports:
+      - "50000:80"
