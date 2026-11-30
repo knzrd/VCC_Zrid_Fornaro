@@ -1,4 +1,5 @@
 **ETAPE 1**
+
 Lors du TP1, nous avons vu que Calculator était composée de cinq services. Comme nous sommes limités à un conteneur par VM, nous avons choisi de créer cinq VM.
 
 Calc-service reçoit les requêtes des utilisateurs et fait appel aux autres services. Nous avons donc choisi le flavor insa-small pour celui-ci et insa-tiny pour les autres. Cela représente au total six vCPU et cinq Go de RAM, ce qui respecte les contraintes du TP.
