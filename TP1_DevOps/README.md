@@ -1,19 +1,26 @@
 Etape 1
 
 1. Quel est le rôle de VM-K8s dans l’architecture mise en place ? Quelle est la différence entre cette machine et les nœuds workers ?
-le rôle de WM-K8s est un rôle de master c'est à dire: K8s master : Control Plane
-- Maintient l’état du cluster
-- Prend les décisions de déploiement
-- Monitoring
-K8s worker :
-- Exécute les applications
+Le rôle WM-K8s dans l'architecture mise en place est celui de master. Cela signifie qu'il maintient l'état des clusters, réalise le monitoring et prend les décisions de déploiement. Les K8s workers eux ne participent pas au contrôle. Ils exécutent les applications. 
 
 
 2. Pourquoi le Docker Registry et le master Kubernetes sont-ils installés sur deux VMs différentes ?
-Isolation Securite (protection du plan de contrôle) , gestion du stockage 
+
+Le docker Registry qui nous sert à stocker les images dockers et le master Kubernetes qui s'occupe du contrôles sont installés sur deux VMs différentes. Cela s'explique par le fait qu'on a besoin d'isoler les deux pour des raisons de sécurité et de maintenance. Cela nous permet également d'avoir une meilleure gestion du stockage.
 
 
 3. Le script d’installation vous a permis d’installer Kubernetes sans exécuter manuellement toutes les commandes nécessaires. Citez les opérations importantes réalisées par le script master et expliquez très brièvement en quoi elles sont nécessaires au fonctionnement du cluster.
+
+Les opérations importantes sont: 
+- desactivation du swap : cela nous permet de réaliser notre installation au sein de la RAM qui est plus rapide que le disque dur
+- configuration des modules réseau: cela permet aux conteneurs de communiquer entre eux (on active l'IP forwarding et les règles de bridge)
+- installation de containerd: c'est le moteur d'exécution qui nous permet le lancement et la gestion des containers
+- installation de kubernetes : nécessaire pour gérer les pods et clusters
+- initialisation du cluster: initialisation du control-plane et création des composants importants du cluster
+- configuration de kubectl: permet à l'utilisateur d'administrer le cluster
+- generation de la commande join: genere la commande qui permet au worker de rejoindre le cluster de kubernetes
+
+
 
 
 
