@@ -24,3 +24,32 @@ Les avantages de ce déploiement sont :
 - Une meilleure répartition des ressources, puisque les ressources nécessaires sont attribuées à chaque VM. Cela limite le risque qu'un service monopolise les ressources des autres.
 - Une meilleure isolation des pannes : si une VM tombe en panne, les autres peuvent continuer à fonctionner.
 - La possibilité de redimensionner chaque VM indépendamment selon les besoins du service qu'elle héberge.
+
+## Étape 3
+
+**1. Quels flux réseau sont nécessaires au fonctionnement de votre application ?**
+
+Les flux nécessaires sont des flux TCP permettant les communications HTTP :
+
+- Du client vers la VM frontend sur le port 50000, redirigé vers le port 80 du conteneur Calculator.
+- Du frontend vers les différentes VM backend via le réseau privé sur les ports 50001, 50002, 50003 et 50004.
+
+Les VM backend n'ont pas besoin de communiquer entre elles pour effectuer les calculs.
+
+Les flux SSH (TCP sur le port 22) et ICMP sont également utiles pour l'administration des VM et les tests de connectivité.
+
+**2. Pourquoi est-il préférable d’ouvrir uniquement les ports nécessaires plutôt que d’autoriser tout le trafic ?**
+
+Pour des raisons de sécurité, il est préférable de ne donner accès qu'aux services nécessaires. Cela permet de limiter la surface d'attaque et d'éviter les accès non souhaités aux services internes.
+
+**3. Pouviez-vous utiliser Docker Compose pour déployer les services sur toutes les VM en simultané ? Pourquoi ?**
+
+Non, car Docker Compose permet de gérer plusieurs conteneurs sur un même hôte Docker, mais ne permet pas de répartir automatiquement les services sur plusieurs VM.
+
+On pourrait plutôt utiliser un outil d'orchestration comme Kubernetes, que nous avons étudié en DevOps.
+
+**Résultat des tests :**
+
+Les tests locaux et les communications sur le réseau privé fonctionnent. Le calcul 2+3 renvoie bien le résultat 5. Cependant, l'accès au frontend via son IP flottante sur le port 50000 entraîne un timeout, malgré l'ouverture de ce port dans le groupe de sécurité.
+
+Le TP ayant été réalisé à distance via MonTP INSA Toulouse, il est possible que ce problème soit lié aux restrictions réseau de cet environnement. Cette hypothèse n'a toutefois pas pu être confirmée.
