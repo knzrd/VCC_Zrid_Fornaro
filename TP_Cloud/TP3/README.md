@@ -24,5 +24,3 @@ Les avantages de ce déploiement sont :
 - Une meilleure répartition des ressources, puisque les ressources nécessaires sont attribuées à chaque VM. Cela limite le risque qu'un service monopolise les ressources des autres.
 - Une meilleure isolation des pannes : si une VM tombe en panne, les autres peuvent continuer à fonctionner.
 - La possibilité de redimensionner chaque VM indépendamment selon les besoins du service qu'elle héberge.
-
-Notre architecture permet également de n'utiliser qu'une seule IP flottante malgré la présence de cinq VM.
