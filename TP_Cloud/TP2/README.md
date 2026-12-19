@@ -10,8 +10,6 @@ Un fournisseur Cloud propose autant de catégories de ressources différentes po
 
 **3. En observant la topologie générée par OpenStack, expliquez le chemin emprunté par un paquet réseau envoyé depuis l’extérieur vers une machine virtuelle sur net-discovery.**
 
-![Topologie OpenStack](topologie.png)
-
 En observant la topologie générée par OpenStack, un paquet réseau envoyé depuis l'extérieur vers une machine virtuelle sur net-discovery emprunte le chemin suivant :
 
 - Le paquet est envoyé vers l'adresse IP flottante associée à la machine virtuelle.
