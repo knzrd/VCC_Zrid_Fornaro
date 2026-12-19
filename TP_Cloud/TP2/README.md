@@ -9,13 +9,13 @@ Le rôle d'un réseau privé dans une infrastructure Cloud est de permettre la c
 Un fournisseur Cloud propose autant de catégories de ressources différentes pour offrir une certaine flexibilité et répondre à des besoins plus variés.
 
 **3. En observant la topologie générée par OpenStack, expliquez le chemin emprunté par un paquet réseau envoyé depuis l’extérieur vers une machine virtuelle sur net-discovery.**
-
+![Topologie OpenStack](topologie.png)
 En observant la topologie générée par OpenStack, un paquet réseau envoyé depuis l'extérieur vers une machine virtuelle sur net-discovery emprunte le chemin suivant :
 
-- Le paquet est envoyé vers l'adresse IP flottante associée à la machine virtuelle.
-- Il passe par le routeur qui relie le réseau extérieur au réseau privé. L'adresse du routeur sur net-discovery est 192.168.10.1.
-- Il accède au réseau privé 192.168.10.0/24 (net-discovery).
-- Il atteint la machine virtuelle (vm-discovery) à son adresse IP privée 192.168.10.187, si les règles de sécurité l'autorisent.
+- Le paquet est envoyé vers l'adresse IP flottante associée à la machine virtuelle
+- Il passe par le routeur qui relie le réseau extérieur au réseau privé. L'adresse du routeur sur net-discovery est 192.168.10.1
+- Il accède au réseau privé 192.168.10.0/24 (net-discovery)
+- Il atteint la machine virtuelle (vm-discovery) à son adresse IP privée 192.168.10.187, si les règles de sécurité l'autorisent
 
 **ÉTAPE 2**
 
@@ -23,10 +23,10 @@ En observant la topologie générée par OpenStack, un paquet réseau envoyé de
 
 Les étapes nécessaires pour pouvoir se connecter en SSH à une nouvelle machine virtuelle OpenStack depuis la machine hôte sont :
 
-- L'association d'une paire de clés SSH à la machine virtuelle lors de sa création.
-- L'association d'une IP flottante (adresse IP publique fournie par la plateforme) à la machine virtuelle.
-- L'autorisation des connexions SSH (port TCP 22) dans les groupes de sécurité.
-- La connexion à l'aide de SSH en utilisant la clé privée correspondante et l'adresse IP flottante via la commande : `ssh -i vm-discovery-key.pem ubuntu@<IP_FLOTTANTE>`.
+- L'association d'une paire de clés SSH à la machine virtuelle lors de sa création
+- L'association d'une IP flottante (adresse IP publique fournie par la plateforme) à la machine virtuelle
+- L'autorisation des connexions SSH (port TCP 22) dans les groupes de sécurité
+- La connexion à l'aide de SSH en utilisant la clé privée correspondante et l'adresse IP flottante via la commande : ssh -i vm-discovery-key.pem ubuntu@<IP_FLOTTANTE>
 
 **2. Quel est le rôle de l’adresse IP privée, de l’adresse IP flottante et des Groupes de Sécurité dans cette connexion ?**
 
