@@ -13,13 +13,13 @@
 
    Les opérations importantes sont :
 
-   - **Désactivation du swap** : cela permet à Kubernetes de mieux gérer les ressources mémoire des pods.
-   - **Configuration des modules et paramètres réseau** : cela permet de préparer le réseau pour la communication entre les conteneurs (on active notamment l'IP forwarding et on configure les paramètres de bridge).
-   - **Installation de containerd** : c'est le moteur d'exécution qui nous permet de lancer et de gérer les conteneurs.
-   - **Installation de Kubernetes** : installation des outils nécessaires au fonctionnement et à la gestion du cluster (kubelet, kubeadm et kubectl).
-   - **Initialisation du cluster** : initialisation du Control Plane et création des composants importants du cluster.
-   - **Configuration de kubectl** : permet à l'utilisateur d'administrer le cluster.
-   - **Génération de la commande join** : génère la commande qui permet aux workers de rejoindre le cluster Kubernetes.
+   - **Désactivation du swap** : cela permet à Kubernetes de mieux gérer les ressources mémoire des pods
+   - **Configuration des modules et paramètres réseau** : cela permet de préparer le réseau pour la communication entre les conteneurs (on active notamment l'IP forwarding et on configure les paramètres de bridge)
+   - **Installation de containerd** : c'est le moteur d'exécution qui nous permet de lancer et de gérer les conteneurs
+   - **Installation de Kubernetes** : installation des outils nécessaires au fonctionnement et à la gestion du cluster (kubelet, kubeadm et kubectl)
+   - **Initialisation du cluster** : initialisation du Control Plane et création des composants importants du cluster
+   - **Configuration de kubectl** : permet à l'utilisateur d'administrer le cluster
+   - **Génération de la commande join** : génère la commande qui permet aux workers de rejoindre le cluster Kubernetes
 
 
 **Étape 2**
