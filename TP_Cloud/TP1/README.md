@@ -41,7 +41,7 @@ Un Dockerfile permet de décrire les différentes étapes nécessaires à la con
 
 **2. Quelle différence existe entre une image Docker et un conteneur Docker?**
 
-La différence entre une image et un conteneur Docker réside dans leur nature. Une image Docker est un modèle reproductible de l'environnement, tandis qu'un conteneur est une instance de cette image. La commande `docker run` permet de créer et de démarrer un conteneur à partir d'une image Docker.
+La différence entre une image et un conteneur Docker réside dans leur nature. Une image Docker est un modèle reproductible de l'environnement, tandis qu'un conteneur est une instance de cette image. La commande docker run permet de créer et de démarrer un conteneur à partir d'une image Docker.
 
 
 ## **ÉTAPE 4 :**
@@ -52,7 +52,7 @@ Docker Compose est préférable au lancement manuel de plusieurs conteneurs car 
 
 **2. Quel est le rôle du fichier "docker-compose.yml"?**
 
-Le fichier `docker-compose.yml` décrit les services qui composent l'application ainsi que leur configuration (images, ports, réseaux, volumes, dépendances,...). Il permet à Docker Compose de gérer le lancement des conteneurs.
+Le fichier docker-compose.yml décrit les services qui composent l'application ainsi que leur configuration (images, ports, réseaux, volumes, dépendances,...). Il permet à Docker Compose de gérer le lancement des conteneurs.
 
 **3. Dans quels cas Docker Compose pourrait-il montrer ses limites?**
 
