@@ -26,7 +26,7 @@ Afin de mettre en place le Webhook GitHub, il faut que GitHub puisse accéder à
 
 **1. Pourquoi Jenkins doit-il disposer d’un accès à l’API Kubernetes ?**
 
-Jenkins doit disposer d'un accès à l'API Kubernetes pour pouvoir déployer et mettre à jour notre application sur le cluster Kubernetes à l'aide de la commande `kubectl apply`.
+Jenkins doit disposer d'un accès à l'API Kubernetes pour pouvoir déployer et mettre à jour notre application sur le cluster Kubernetes à l'aide de la commande kubectl apply.
 
 **2. Quelles étapes du job Jenkins correspondent à la CI, et lesquelles correspondent à la CD ?**
 
