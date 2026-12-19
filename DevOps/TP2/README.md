@@ -2,7 +2,7 @@
 
 **1. Pourquoi est-il nécessaire que Jenkins puisse communiquer avec VM-K8s et VM-Registry ?**
 
-Il est nécessaire que Jenkins puisse communiquer avec VM-K8s et VM-Registry car il doit publier les images construites sur VM-Registry (`docker push`) et transmettre à Kubernetes les instructions de déploiement (`kubectl apply`).
+Il est nécessaire que Jenkins puisse communiquer avec VM-K8s et VM-Registry car il doit publier les images construites sur VM-Registry (docker push) et transmettre à Kubernetes les instructions de déploiement (kubectl apply).
 
 **2. Quel est le rôle de Jenkins dans la chaîne CI/CD ?**
 
@@ -36,9 +36,9 @@ Celles qui correspondent à la CD sont celles utilisées pour publier les images
 
 **3. Quel est le parcours d’une modification du code source depuis le "git push" jusqu’à l’application Calculator ? Pour chaque étape, indiquez l’outil ou la technologie qui intervient.**
 
-- Le code source modifié est envoyé sur GitHub à l'aide de la commande `git push`.
-- Jenkins détecte la modification grâce au Polling SCM (ou à un Webhook si celui-ci est configuré) et récupère le nouveau code source.
-- Les images sont construites à l'aide de `docker build`.
-- Les images sont publiées sur notre Registry à l'aide de `docker push`.
-- Jenkins transmet les instructions de déploiement à Kubernetes à l'aide de `kubectl apply`.
-- Lors de la création ou du renouvellement des pods, Kubernetes récupère les images depuis le Registry et exécute les conteneurs de l'application Calculator.
+- Le code source modifié est envoyé sur GitHub à l'aide de la commande git push
+- Jenkins détecte la modification grâce au Polling SCM (ou à un Webhook si celui-ci est configuré) et récupère le nouveau code source
+- Les images sont construites à l'aide de docker build
+- Les images sont publiées sur notre Registry à l'aide de docker push
+- Jenkins transmet les instructions de déploiement à Kubernetes à l'aide de kubectl apply
+- Lors de la création ou du renouvellement des pods, Kubernetes récupère les images depuis le Registry et exécute les conteneurs de l'application Calculator
